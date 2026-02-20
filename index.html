@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f0f14" />
+    <title>Дэни 💗</title>
+
+    <style>
+        :root{
+            --bg:#0f0f14;
+            --stroke:rgba(255,255,255,.12);
+            --text:rgba(255,255,255,.92);
+            --muted:rgba(255,255,255,.62);
+            --accent:#ff4d6d;
+            --accent2:#a88bff;
+            --radius:22px;
+        }
+
+        *{box-sizing:border-box}
+        html,body{height:100%}
+
+        body{
+            margin:0;
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background:
+                    radial-gradient(900px 500px at 18% 18%, rgba(255,77,109,.16), transparent 60%),
+                    radial-gradient(900px 500px at 85% 25%, rgba(168,139,255,.14), transparent 60%),
+                    radial-gradient(900px 500px at 50% 90%, rgba(255,255,255,.05), transparent 60%),
+                    var(--bg);
+            color:var(--text);
+            overflow:hidden;
+        }
+
+        /* мягкий "дышащий" свет */
+        .glow{
+            position:fixed; inset:-20vh -20vw;
+            pointer-events:none;
+            filter: blur(60px);
+            opacity:.55;
+            background:
+                    radial-gradient(circle at 30% 30%, rgba(255,77,109,.20), transparent 45%),
+                    radial-gradient(circle at 70% 25%, rgba(168,139,255,.16), transparent 45%);
+            animation: drift 10s ease-in-out infinite alternate;
+            z-index:0;
+        }
+        @keyframes drift{
+            from{transform:translate3d(-2%, -1%, 0) scale(1)}
+            to{transform:translate3d(2%, 2%, 0) scale(1.03)}
+        }
+
+        /* анимация сердечек на фоне */
+        .hearts{
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            overflow:hidden;
+            z-index:1;
+        }
+        .heart{
+            --drift: 0px;  /* дефолт для IDE */
+            --s: 1;        /* дефолт */
+            position:absolute;
+            bottom:-60px;
+            opacity:.16;
+            filter: blur(.2px);
+            animation: rise linear infinite;
+            user-select:none;
+            will-change: transform, opacity;
+        }
+        @keyframes rise{
+            from{transform: translateY(0) translateX(0) rotate(0deg) scale(var(--s)); opacity:0;}
+            10%{opacity:.16;}
+            to{transform: translateY(-120vh) translateX(var(--drift)) rotate(18deg) scale(var(--s)); opacity:0;}
+        }
+
+        .wrap{
+            position:relative;
+            z-index:2;
+            height:100%;
+            display:grid;
+            place-items:center;
+            padding:22px;
+        }
+
+        .card{
+            width:min(720px, 100%);
+            border-radius:var(--radius);
+            background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+            border:1px solid var(--stroke);
+            box-shadow: 0 22px 70px rgba(0,0,0,.45);
+            backdrop-filter: blur(14px);
+            padding: clamp(18px, 3.2vw, 30px);
+            text-align:center;
+        }
+
+        .tag{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:10px;
+            font-size:13px;
+            color:var(--muted);
+            padding:8px 12px;
+            border-radius:999px;
+            border:1px solid rgba(255,255,255,.10);
+            background: rgba(0,0,0,.18);
+            letter-spacing:.2px;
+            margin-inline:auto;
+        }
+
+        .pulse{
+            width:9px;height:9px;border-radius:50%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            box-shadow: 0 0 0 6px rgba(255,77,109,.14);
+            animation: pulse 1.7s ease-in-out infinite;
+        }
+        @keyframes pulse{
+            0%,100%{transform:scale(1); opacity:1}
+            50%{transform:scale(1.25); opacity:.8}
+        }
+
+        h1{
+            margin:14px 0 6px;
+            font-size: clamp(34px, 4.6vw, 58px);
+            line-height:1.03;
+            letter-spacing:-0.02em;
+        }
+        .name{
+            background: linear-gradient(90deg, var(--accent), #ff9fb2, var(--accent2));
+            -webkit-background-clip:text;
+            background-clip:text;
+            color:transparent;
+        }
+
+        .sub{
+            margin:0;
+            color:var(--muted);
+            font-size: clamp(15px, 1.7vw, 18px);
+            line-height:1.65;
+        }
+
+        /* печатающаяся строка */
+        .type{
+            margin: 16px 0 0;
+            font-size: clamp(16px, 2vw, 20px);
+            line-height:1.55;
+            color: rgba(255,255,255,.88);
+            display:flex;
+            gap:8px;
+            justify-content:center;
+            align-items:flex-start;
+            flex-wrap:wrap;
+        }
+        .cursor{
+            width:10px;
+            height:1.15em;
+            display:inline-block;
+            border-radius:6px;
+            background: rgba(255,255,255,.75);
+            transform: translateY(2px);
+            animation: blink 1s steps(2, end) infinite;
+        }
+        @keyframes blink{ 50%{opacity:0} }
+
+        .actions{
+            display:flex;
+            justify-content:center;
+            margin-top:16px;
+        }
+        button{
+            appearance:none;
+            border:0;
+            cursor:pointer;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            letter-spacing:.2px;
+            font-size: 14px;
+            transition: transform .12s ease, filter .12s ease;
+            user-select:none;
+            color:#120812;
+            background: linear-gradient(90deg, var(--accent), #ff7aa2);
+            box-shadow: 0 16px 30px rgba(255,77,109,.22);
+        }
+        button:hover{filter:brightness(1.05);}
+        button:active{transform: translateY(1px) scale(.99);}
+
+        .secret{
+            display:none;
+            margin-top:14px;
+            padding:14px;
+            border-radius:16px;
+            border:1px solid rgba(255,77,109,.18);
+            background: rgba(255,77,109,.08);
+            color: rgba(255,255,255,.88);
+            line-height:1.65;
+            animation: pop .35s ease both;
+        }
+        .secret.is-open{display:block;}
+        @keyframes pop{
+            from{opacity:0; transform: translateY(8px) scale(.98);}
+            to{opacity:1; transform: translateY(0) scale(1);}
+        }
+
+        @media (prefers-reduced-motion: reduce){
+            .glow,.heart,.cursor{animation:none !important;}
+        }
+    </style>
+</head>
+
+<body>
+<div class="glow"></div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<main class="wrap">
+    <article class="card">
+        <div class="tag"><span class="pulse"></span> для <strong style="color:rgba(255,255,255,.92)">Дэни</strong></div>
+
+        <h1>Дэни, ты <span class="name">лучшая</span> 💗</h1>
+        <p class="sub">Просто хотел сказать это.</p>
+
+        <p class="type" aria-label="Печатающийся текст">
+            <span id="typed"></span><span class="cursor" aria-hidden="true"></span>
+        </p>
+
+        <div class="actions">
+            <button id="btn">✨ Сюрприз</button>
+        </div>
+
+        <div class="secret" id="secret" role="region" aria-label="Сюрприз">
+            Ты мне очень важна. Спасибо, что ты есть. 💛
+        </div>
+    </article>
+</main>
+
+<script>
+    // Фоновые сердечки (мягко и минималистично)
+    const heartsBox = document.getElementById('hearts');
+    const hearts = ["💗","💖","💕","💓","💞"];
+    const COUNT = 22;
+
+    for (let i = 0; i < COUNT; i++) {
+        const el = document.createElement('div');
+        el.className = 'heart';
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+        const left = (Math.random() * 100).toFixed(2) + 'vw';
+        const size = (14 + Math.random() * 26).toFixed(0) + 'px';
+        const dur  = (10 + Math.random() * 16).toFixed(1) + 's';
+        const delay = (-Math.random() * 10).toFixed(1) + 's';
+        const drift = (Math.random() * 160 - 80).toFixed(0) + 'px';
+        const scale = (0.7 + Math.random() * 1.1).toFixed(2);
+
+        el.style.left = left;
+        el.style.fontSize = size;
+        el.style.animationDuration = dur;
+        el.style.animationDelay = delay;
+        el.style.setProperty('--drift', drift);
+        el.style.setProperty('--s', scale);
+
+        heartsBox.appendChild(el);
+    }
+
+    // Печатающийся текст (коротко)
+    const text = "Мне с тобой очень тепло.";
+    const out = document.getElementById('typed');
+    let i = 0;
+
+    (function type(){
+        if (i <= text.length) {
+            out.textContent = text.slice(0, i);
+            i++;
+            setTimeout(type, 32);
+        }
+    })();
+
+    // Сюрприз + мини вспышка
+    const btn = document.getElementById('btn');
+    const secret = document.getElementById('secret');
+
+    btn.addEventListener('click', () => {
+        const open = secret.classList.toggle('is-open');
+        btn.textContent = open ? "✅ Открыто" : "✨ Сюрприз";
+        if (open) burst();
+    });
+
+    function burst(){
+        const symbols = ["✦","✧","•","❋"];
+        const count = 14;
+
+        for (let k = 0; k < count; k++){
+            const el = document.createElement('div');
+            el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+            el.style.position = 'fixed';
+            el.style.left = (50 + (Math.random()*16 - 8)).toFixed(2) + 'vw';
+            el.style.top  = (44 + (Math.random()*10 - 5)).toFixed(2) + 'vh';
+            el.style.fontSize = (12 + Math.random()*16).toFixed(0) + 'px';
+            el.style.opacity = '0.95';
+            el.style.pointerEvents = 'none';
+            el.style.zIndex = '9999';
+            el.style.color = (Math.random() < 0.5) ? 'rgba(255,77,109,.95)' : 'rgba(168,139,255,.95)';
+
+            const dx = (Math.random()*200 - 100);
+            const dy = (Math.random()*160 + 60);
+
+            const anim = el.animate([
+                { transform:'translate(0,0) scale(1)', opacity: 0.95 },
+                { transform:`translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px) scale(${(0.8 + Math.random()*0.5).toFixed(2)})`, opacity: 0 }
+            ], { duration: 800 + Math.random()*550, easing: 'cubic-bezier(.2,.9,.2,1)' });
+
+            anim.onfinish = () => el.remove();
+            document.body.appendChild(el);
+        }
+    }
+</script>
+</body>
+</html>
